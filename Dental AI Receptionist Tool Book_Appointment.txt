@@ -1,0 +1,151 @@
+{
+  "id": "f6c1844c-a4d2-4728-a639-5906703db4de",
+  "createdAt": "2026-07-02T19:14:23.576Z",
+  "updatedAt": "2026-07-02T20:31:17.108Z",
+  "type": "apiRequest",
+  "function": {
+    "name": "api_request_tool",
+    "description": "Use this tool to book a dental appointment after the patient has selected an available slot. It saves the patient details, appointment details, insurance information, and visit notes, then creates the appointment in the clinic calendar and triggers confirmation workflows such as email confirmation."
+  },
+  "messages": [
+    {
+      "type": "request-start",
+      "blocking": false
+    }
+  ],
+  "orgId": "b8fa66eb-729e-4459-b60f-77aefb46cc15",
+  "async": false,
+  "name": "BookAppointment",
+  "url": "https://2f52-2407-d000-2b-3ac2-991b-e235-252b-1545.ngrok-free.app/webhook/book-appointment",
+  "method": "POST",
+  "headers": {
+    "type": "object",
+    "properties": {
+      "x-api-key": {
+        "type": "string",
+        "value": "smile-dental-demo-secret"
+      },
+      "Content-Type": {
+        "type": "string",
+        "value": "application/json"
+      }
+    }
+  },
+  "body": {
+    "type": "object",
+    "required": [
+      "lastName",
+      "firstName",
+      "phone",
+      "email",
+      "patientType",
+      "appointmentType",
+      "appointmentDate",
+      "appointmentTime"
+    ],
+    "properties": {
+      "email": {
+        "description": "Patient email address for appointment confirmation.",
+        "type": "string",
+        "default": ""
+      },
+      "phone": {
+        "description": "Patient phone number.",
+        "type": "string",
+        "default": ""
+      },
+      "lastName": {
+        "description": "Patient last name.",
+        "type": "string",
+        "default": ""
+      },
+      "provider": {
+        "description": "Selected dentist or provider name if the patient has a preference or selected a provider.",
+        "type": "string",
+        "default": ""
+      },
+      "firstName": {
+        "description": "Patient first name.",
+        "type": "string",
+        "default": ""
+      },
+      "dateOfBirth": {
+        "description": "Patient date of birth in YYYY-MM-DD format if collected.",
+        "type": "string",
+        "default": ""
+      },
+      "patientType": {
+        "description": "Whether the patient is New or Existing.",
+        "type": "string",
+        "default": ""
+      },
+      "hasInsurance": {
+        "description": "Whether the patient has dental insurance and plans to use it for the visit.",
+        "type": "boolean",
+        "default": "false"
+      },
+      "reasonForVisit": {
+        "description": "Reason for visit such as cleaning, tooth pain, filling, broken tooth, or consultation.",
+        "type": "string",
+        "default": ""
+      },
+      "additionalNotes": {
+        "description": "Any extra notes relevant to the appointment, such as urgency, symptoms, or scheduling preferences.",
+        "type": "string",
+        "default": ""
+      },
+      "appointmentDate": {
+        "description": "Booked appointment date in YYYY-MM-DD format.",
+        "type": "string",
+        "default": ""
+      },
+      "appointmentTime": {
+        "description": "Booked appointment time such as 09:00 AM.",
+        "type": "string",
+        "default": ""
+      },
+      "appointmentType": {
+        "description": "Type of appointment such as Cleaning, Emergency Exam, New Patient Exam, Filling, Crown Consultation, or Root Canal Consultation.",
+        "type": "string",
+        "default": ""
+      },
+      "insuranceProvider": {
+        "description": "Name of the patient’s dental insurance provider if applicable.",
+        "type": "string",
+        "default": ""
+      }
+    }
+  },
+  "variableExtractionPlan": {
+    "schema": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "message": {
+          "description": "Human-readable booking result message.",
+          "type": "string"
+        },
+        "success": {
+          "description": "Whether the appointment was booked successfully.",
+          "type": "boolean"
+        },
+        "provider": {
+          "description": "Booked provider or dentist name.",
+          "type": "string"
+        },
+        "appointmentId": {
+          "description": "Calendar event ID or internal appointment ID.",
+          "type": "string"
+        },
+        "appointmentDate": {
+          "description": "Final booked appointment date in YYYY-MM-DD format.",
+          "type": "string"
+        },
+        "appointmentTime": {
+          "description": "Final booked appointment time such as 09:00 AM.",
+          "type": "string"
+        }
+      }
+    }
+  }
+}
